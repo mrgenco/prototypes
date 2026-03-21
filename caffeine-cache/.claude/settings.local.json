@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(brew upgrade:*)",
+      "Bash(git:*)",
+      "Bash(git ls-remote:*)"
+    ]
+  }
+}
