@@ -32,7 +32,7 @@ mvn test -Dtest=ProductServiceTest#getProductById_shouldCacheResult
 
 Single-module Maven project under `com.example.caffeinecache`:
 
-- **controller/** — REST endpoints at `/api/products` (`ProductController`)
+- **controller/** — REST endpoints: `ProductController` at `/api/products` (CRUD), `CacheController` at `/api/cache` (cache stats, introspection, manual eviction/refresh)
 - **service/** — Business logic with Spring cache annotations (`ProductService`)
 - **repository/** — Spring Data JPA interface with custom `findByCategory` query
 - **entity/** — JPA entity (`Product` with timestamps)
@@ -51,7 +51,10 @@ Cache annotations in `ProductService`:
 
 ## Testing
 
-Tests use H2 in-memory database (configured in `src/test/resources/application.properties`). `ProductServiceTest` uses `@SpringBootTest` with Mockito mocks for repository layer. Tests verify cache behavior (hit/miss), exception handling, and cache eviction on mutations.
+Tests use H2 in-memory database (configured in `src/test/resources/application.properties`).
+
+- **`ProductServiceTest`** — `@SpringBootTest` with Mockito-mocked repository; tests cache hit/miss, exception handling, and eviction on mutations.
+- **`CacheIntegrationTest`** — `@SpringBootTest` against a real H2 database (no mocks); 27 tests verifying cache stats (hit/miss counts via Caffeine's native `CacheStats`), cross-cache eviction consistency, and list cache freshness after mutations.
 
 ## Database
 
