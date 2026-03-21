@@ -1,11 +1,11 @@
-package com.example.caffeinecache.service;
+package com.example.caffeinecache;
 
-import com.example.caffeinecache.config.CacheConfig;
 import com.example.caffeinecache.dto.ProductRequest;
 import com.example.caffeinecache.dto.ProductResponse;
 import com.example.caffeinecache.entity.Product;
 import com.example.caffeinecache.exception.ProductNotFoundException;
 import com.example.caffeinecache.repository.ProductRepository;
+import com.example.caffeinecache.service.ProductService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,15 +16,11 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import java.math.BigDecimal;
 import java.util.Optional;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.times;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
-@SpringBootTest(classes = {ProductService.class, CacheConfig.class})
+@SpringBootTest
 class ProductServiceTest {
 
     @Autowired
