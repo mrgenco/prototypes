@@ -1,0 +1,28 @@
+[project]
+name = "qwen-pdf-parser"
+version = "0.1.0"
+description = "Parse financial PDFs (income statement, balance sheet, cash flow, footnotes) with a Qwen VLM"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    # Web framework (installs uvicorn, python-multipart, etc. via [standard])
+    "fastapi[standard]>=0.115",
+    # Settings from .env
+    "pydantic-settings>=2.5",
+    # PDF -> image rendering (no system deps needed, unlike pdf2image/poppler)
+    "pymupdf>=1.24",
+    # OpenAI-compatible client: works with DashScope, vLLM, LM Studio, Ollama
+    "openai>=1.50",
+    # Retries for flaky VLM calls
+    "tenacity>=9.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+    "httpx>=0.27",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
